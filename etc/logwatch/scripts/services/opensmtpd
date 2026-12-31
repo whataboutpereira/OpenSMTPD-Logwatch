@@ -426,7 +426,7 @@ LINE: while ( <> ) {
 
                $delay = duration_to_seconds($delay);
 
-               $Totals{MTA}{$destination}{delay} = $delay unless $Totals{MTA}{$destination}{delay} and $Totals{MTA}{$destination}{delay} gt $delay;
+               $Totals{MTA}{$destination}{delay} = $delay unless $Totals{MTA}{$destination}{delay} and $Totals{MTA}{$destination}{delay} > $delay;
 
                strip_delimiter( $from, $to );
 
@@ -469,7 +469,7 @@ LINE: while ( <> ) {
 
             $delay = duration_to_seconds($delay);
 
-            $Totals{MDA}{delay} = $delay unless $Totals{MDA}{delay} and $Totals{MDA}{delay} gt $delay;
+            $Totals{MDA}{delay} = $delay unless $Totals{MDA}{delay} and $Totals{MDA}{delay} > $delay;
 
          } else {
             unmatched();
@@ -822,7 +822,7 @@ sub count($$$;$;$) {
 
    if( ( $var = $arr->{$key} ) ) {
       for my $k ( sort { $var->{$b} <=> $var->{$a} or ( $ip ? ipcmp( $a, $b ) : $a cmp $b ) } keys %{ $var } ) {
-         if( $var->{$k} gt $threshold ) {
+         if( $var->{$k} > $threshold ) {
             $ret .= line( $var->{$k}, $k );
          }
       }
